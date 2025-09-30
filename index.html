@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardar Coordenadas de Minecraft</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Coordenadas Minecraft</h1>
+        </header>
+
+        <div class="folders-section">
+            <h2>Carpetas de Partidas</h2>
+            <div class="folders-container">
+                <div class="folder active" data-folder="default">
+                    <span>Partida Principal</span>
+                    <div class="folder-actions">
+                        <button class="edit-folder-btn" title="Editar carpeta">✏️</button>
+                        <button class="delete-folder-btn" title="Eliminar carpeta">×</button>
+                    </div>
+                </div>
+                <!-- Las carpetas se agregarán dinámicamente aquí -->
+            </div>
+            <div class="folder-actions">
+                <input type="text" id="new-folder-name" placeholder="Nombre de nueva carpeta">
+                <button id="add-folder">Agregar Carpeta</button>
+            </div>
+        </div>
+
+        <div class="add-coords-section">
+            <h2>Agregar Coordenada</h2>
+            <form id="coords-form">
+                <div class="form-group">
+                    <label for="coord-name">Nombre de la coordenada</label>
+                    <input type="text" id="coord-name" required>
+                </div>
+                <div class="coords-inputs">
+                    <div class="form-group">
+                        <label for="coord-x">Coordenada X</label>
+                        <input type="number" id="coord-x" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="coord-y">Coordenada Y (opcional)</label>
+                        <input type="number" id="coord-y">
+                    </div>
+                    <div class="form-group">
+                        <label for="coord-z">Coordenada Z</label>
+                        <input type="number" id="coord-z" required>
+                    </div>
+                </div>
+                <button type="submit">Guardar Coordenada</button>
+            </form>
+        </div>
+
+        <div class="saved-coords-section">
+            <h2>Coordenadas Guardadas</h2>
+            <div id="coords-list">
+                <!-- Las coordenadas se mostrarán aquí -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para editar carpeta -->
+    <div id="edit-folder-modal" class="modal">
+        <div class="modal-content">
+            <h3>Editar Carpeta</h3>
+            <form id="edit-folder-form">
+                <div class="form-group">
+                    <label for="edit-folder-name">Nombre de la carpeta:</label>
+                    <input type="text" id="edit-folder-name" required>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-primary">Guardar Cambios</button>
+                    <button type="button" id="cancel-edit-folder" class="btn-secondary">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para editar coordenada -->
+    <div id="edit-coord-modal" class="modal">
+        <div class="modal-content">
+            <h3>Editar Coordenada</h3>
+            <form id="edit-coord-form">
+                <div class="form-group">
+                    <label for="edit-coord-name">Nombre de la coordenada</label>
+                    <input type="text" id="edit-coord-name" required>
+                </div>
+                <div class="coords-inputs">
+                    <div class="form-group">
+                        <label for="edit-coord-x">Coordenada X</label>
+                        <input type="number" id="edit-coord-x" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-coord-y">Coordenada Y (opcional)</label>
+                        <input type="number" id="edit-coord-y">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-coord-z">Coordenada Z</label>
+                        <input type="number" id="edit-coord-z" required>
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-primary">Guardar Cambios</button>
+                    <button type="button" id="cancel-edit-coord" class="btn-secondary">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
